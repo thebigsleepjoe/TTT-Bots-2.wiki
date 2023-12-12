@@ -55,3 +55,58 @@ This mod prides itself on being highly configurable and having many things the u
 * `ttt_bot_names_allowcommunity 0/1` - Useful to disable if you want to show this mod to your grandma. Community names may be inappropriate or offensive.
 
 ***: If these three settings are configured to make bots blend in, a mandatory notice will be printed in chat every round, notifying the humans on the server that there are bots in the match. Trying to circumvent this feature may subject you to Garry's Mod TOS. These features exist for fun and to be used responsibly in a private server ONLY.
+
+## Navmesh Creation/Design
+Navmeshes are an important component of the addon, but they can also be tedious to set up. Once a good navmesh is established on a map, you likely won't have to worry about it again. However, some maps are FAR more difficult than others. I recommend avoiding Minecraft-style maps, as the navmesh doesn't work well with the blocky, knee-high-slope-style terrain.
+
+Common issues with bots:
+* Going up poorly placed ladders - Some maps have ladders that go all the way to the ceiling. I tried to prevent this from causing issues, but honestly, the bots will sometimes freak out when they come across this.
+* Going down ladders - to be fair, most humans also struggle with this in Source games.
+* Tight spaces - Especially with several bots, this is typically a no-go.
+* Jumping over gaps - This feature doesn't exist in this mod, because I honestly couldn't figure it out without creating too much lag. Maybe in the future.
+* Moving parts - Bots cannot stand on moving objects, like boats or helicopters.
+* Traitor rooms - Bots love to generate paths into traitor rooms, regardless of if they're traitors or not, so it's best to REMOVE ANY NAV AREAS IN THERE.
+* Stupidly large/complex maps - Tends to bring the A* pathfinding to a crawl. I've optimized it as much as I can, but your mileage may vary based on the power of your machine.
+
+### Starting from Nothing
+I HIGHLY recommend viewing [this guide](https://developer.valvesoftware.com/wiki/Nav_Mesh_Editing) so that you are familiar with the concepts discussed below.
+
+1. The best way to start is to start noclipping, turn on `sv_cheats 1`, then `nav_edit 1`.
+2. It can be highly beneficial to get into the habit of placing walkable seeds, although it is not always necessary. You can do this by typing `nav_mark_walkable` into the console while looking at a place where players usually walk. This action plants a wireframe purple pyramid on the ground where you were looking. You should place these "seeds" at the top/bottom of ladders, in any blocked-off rooms, and some vents. Over time, you will learn where to put these seeds. You do not need to put them everywhere, but it cannot harm to place them in strategic locations.
+
+![image](https://github.com/thebigsleepjoe/TTT-Bots-2/assets/23226761/bb8b985c-2cce-4af8-86a9-340113d892d7)
+
+Note: you might be able to get away with just placing the one as seen in the top image, but I personally prefer the route of "better safe than sorry."
+
+3. IMPORTANT: enter `nav_generate_fencetops 0` into the console. Fencetops tend to confuse the bots more so than they help.
+4. Run `nav_generate` and prepare to wait a while depending on a) your hardware, and b) the size of the map. Small-to-medium maps of low-to-moderate are recommended for bots.
+5. I highly recommend running `ttt_bot_nav_cullconnections`. This will automatically prune any 2-way connections that try to make a bot jump up an unreasonably tall threshold. Below is a quick reference for what the connection lines mean. Cyan is 2-way, while navy blue is 1-way. For more info, see this [Valve guide](https://developer.valvesoftware.com/wiki/Nav_Mesh_Editing).
+
+![image](https://github.com/thebigsleepjoe/TTT-Bots-2/assets/23226761/150ddb8e-9b9b-4110-a0d2-059fba485e54)
+
+6. Make sure you've found some keys to nav_delete, nav_mark, nav_connect, nav_begin_area, and nav_end_area bound to keys. You can do this with `bind <key> "command"`, e.g. `bind ; "nav_delete"`. It will save you an _incredible_ amount of time if you do this.
+7. Find any obvious areas that shouldn't exist, such as ones in precarious positions or within a static (non-physics) prop. Then delete it. Also, delete areas that are separated from the map and can never (or will likely never) be accessed. This can save a lot of processing power spent on trying to navigate to an area that can't be reached.
+
+Before:
+
+![image](https://github.com/thebigsleepjoe/TTT-Bots-2/assets/23226761/37757341-925d-4228-8878-29334c840acb)
+
+After:
+
+![image](https://github.com/thebigsleepjoe/TTT-Bots-2/assets/23226761/1d20fdc1-c782-42bc-9b8c-c0330fc108b5)
+
+8. Start marking ladders! Look at a ladder so that the cursor turns green and then type `nav_build_ladder`. For further help, see [this section of the Valve guide](https://developer.valvesoftware.com/wiki/Nav_Mesh_Editing#Ladders).
+
+Before:
+
+![image](https://github.com/thebigsleepjoe/TTT-Bots-2/assets/23226761/bd4916bf-e85c-462a-9639-740f156185ca)
+
+After:
+
+![image](https://github.com/thebigsleepjoe/TTT-Bots-2/assets/23226761/206ca2f9-331e-4f6f-8963-2e673c4658b7)
+
+9. Make sure that every area has a navmesh inside it. Some rooms will just not get navmeshes, and when that happens, you must either run `nav_generate_incremental` (generates a small area without restarting the level) or paint it by hand with the suite of commands I mentioned earlier.
+10. Run `ttt_bot_nav_markdangerousnavs` so that the script will automatically designate any area within a deadly zone (like within lava on Minecraft maps) as an AVOID area. This can prevent bots from just running headfirst into lava or instakill water.
+11. Run `nav_save`, then `nav_analyze`. Test out some bots and try to get a feel for how the map plays. If there are any troublesome areas, use `nav_mark` and then `nav_disconnect` to remove any troublesome connections. _**Always remember to `nav_analyze` then `nav_save`!!!!!**_
+
+There are so many different techniques to tweak a navmesh, but it's ultimately up to you to find them. The guide I linked several times should be of use to you.
