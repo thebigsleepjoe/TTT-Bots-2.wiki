@@ -9,14 +9,21 @@ The objective of this mod is to replicate the experience of playing with humans 
 These bot players, of course, require player slots and require the user to host a P2P/dedicated server with enough player slots.
 
 ## How do I use it?
-Please see the <TODO> section for an extensive guide on how to use the mod.
+Please see the <TODO: USAGE GUIDE> page for an extensive guide on how to use the mod.
 
 ## Advanced configuration
 <TODO: Link to advanced config>
 
 ## How do I extend the mod?
 While the mod aims to be as compatible as reasonably possible, it is designed specifically for vanilla TTT. That said, you can absolutely code your own behavior trees and extend the functionality as you see fit.
-<TODO: INSERT GUIDE>
+
+<TODO: INSERT LANGUAGE GUIDE>
+
+<TODO: INSERT BEHAVIOR GUIDE>
+
+<TODO: INSERT BEHAVIOR TREE GUIDE>
+
+<TODO: INSERT CUSTOM ITEMS GUIDE>
 
 ## FAQ:
 - Can't add bots? Ensure you're 1) in a server, 2) playing TTT, and 3) there are enough player slots to support however many bots you want to add.
