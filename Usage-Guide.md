@@ -71,21 +71,21 @@ Common issues with bots:
 ### Starting from Nothing
 I HIGHLY recommend viewing [this guide](https://developer.valvesoftware.com/wiki/Nav_Mesh_Editing) so that you are familiar with the concepts discussed below.
 
-1. The best way to start is to start noclipping, turn on `sv_cheats 1`, then `nav_edit 1`.
+1. The best way to start is to start no clipping, turn on `sv_cheats 1`, then `nav_edit 1`.
 2. It can be highly beneficial to get into the habit of placing walkable seeds, although it is not always necessary. You can do this by typing `nav_mark_walkable` into the console while looking at a place where players usually walk. This action plants a wireframe purple pyramid on the ground where you were looking. You should place these "seeds" at the top/bottom of ladders, in any blocked-off rooms, and some vents. Over time, you will learn where to put these seeds. You do not need to put them everywhere, but it cannot harm to place them in strategic locations.
 
 ![image](https://github.com/thebigsleepjoe/TTT-Bots-2/assets/23226761/bb8b985c-2cce-4af8-86a9-340113d892d7)
 
-Note: you might be able to get away with just placing the one as seen in the top image, but I personally prefer the route of "better safe than sorry."
+Note: you might be able to get away with just placing the one as seen in the top image, but I prefer the route of "better safe than sorry."
 
 3. IMPORTANT: enter `nav_generate_fencetops 0` into the console. Fencetops tend to confuse the bots more so than they help.
-4. Run `nav_generate` and prepare to wait a while depending on a) your hardware, and b) the size of the map. Small-to-medium maps of low-to-moderate are recommended for bots.
+4. Run `nav_generate` and prepare to wait a while depending on a) your hardware, and b) the map size. Small-to-medium maps of low-to-moderate complexity are best for bots.
 5. I highly recommend running `ttt_bot_nav_cullconnections`. This will automatically prune any 2-way connections that try to make a bot jump up an unreasonably tall threshold. Below is a quick reference for what the connection lines mean. Cyan is 2-way, while navy blue is 1-way. For more info, see this [Valve guide](https://developer.valvesoftware.com/wiki/Nav_Mesh_Editing).
 
 ![image](https://github.com/thebigsleepjoe/TTT-Bots-2/assets/23226761/150ddb8e-9b9b-4110-a0d2-059fba485e54)
 
 6. Make sure you've found some keys to nav_delete, nav_mark, nav_connect, nav_begin_area, and nav_end_area bound to keys. You can do this with `bind <key> "command"`, e.g. `bind ; "nav_delete"`. It will save you an _incredible_ amount of time if you do this.
-7. Find any obvious areas that shouldn't exist, such as ones in precarious positions or within a static (non-physics) prop. Then delete it. Also, delete areas that are separated from the map and can never (or will likely never) be accessed. This can save a lot of processing power spent on trying to navigate to an area that can't be reached.
+7. Find any obvious areas that shouldn't exist, such as ones in precarious positions or within a static (non-physics) prop. Then delete it. Also, delete areas separated from the map that can never (or will likely never) be accessed. This can save a lot of processing power spent trying to navigate an area that can't be reached.
 
 Before:
 
@@ -105,8 +105,9 @@ After:
 
 ![image](https://github.com/thebigsleepjoe/TTT-Bots-2/assets/23226761/206ca2f9-331e-4f6f-8963-2e673c4658b7)
 
-9. Make sure that every area has a navmesh inside it. Some rooms will just not get navmeshes, and when that happens, you must either run `nav_generate_incremental` (generates a small area without restarting the level) or paint it by hand with the suite of commands I mentioned earlier.
+9. Make sure that every area has a navmesh inside it. Some rooms will not get navmeshes, and when that happens, you must either run `nav_generate_incremental` (generates a small area without restarting the level) or paint it by hand with the suite of commands I mentioned earlier.
 10. Run `ttt_bot_nav_markdangerousnavs` so that the script will automatically designate any area within a deadly zone (like within lava on Minecraft maps) as an AVOID area. This can prevent bots from just running headfirst into lava or instakill water.
-11. Run `nav_save`, then `nav_analyze`. Test out some bots and try to get a feel for how the map plays. If there are any troublesome areas, use `nav_mark` and then `nav_disconnect` to remove any troublesome connections. _**Always remember to `nav_analyze` then `nav_save`!!!!!**_
+11. Using `nav_mark_attribute CROUCH` on any areas where the bots need to crouch is not something to overlook. The bots highly depend on this CNavArea attribute to determine when to crouch.
+12. Run `nav_save`, then `nav_analyze`. Test out some bots and try to understand how the map plays. If there are any troublesome areas, use `nav_mark` and then `nav_disconnect` to remove any troublesome connections. _**Always remember to `nav_analyze` then `nav_save`!!!!!**_
 
-There are so many different techniques to tweak a navmesh, but it's ultimately up to you to find them. The guide I linked several times should be of use to you.
+Being capable of editing the navmesh can be the difference between a terrible experience and an engaging one. The earlier linked Valve guide should be of use to you.
