@@ -8,10 +8,10 @@ The objective of this mod is to replicate the experience of playing with humans 
 
 These bot players, of course, require player slots and the user to host a P2P or SRCDS server with enough player slots.
 
-## How do I use it?
-Please see the [USAGE GUIDE](https://github.com/thebigsleepjoe/TTT-Bots-2/wiki/Usage-Guide) for a guide on how to use the mod.
+## Usage guides
+For a comprehensive guide that will suit 95% of individuals, please see the [BASIC USAGE GUIDE](https://github.com/thebigsleepjoe/TTT-Bots-2/wiki/Basic-Usage-Guide) for a guide on how to use the mod.
 
-## Advanced configuration
+For an overly detailed list of commands and other tweaks you can make, please see the below guide (TODO)
 <TODO: Link to advanced config>
 
 ## How do I extend the mod?
@@ -26,8 +26,8 @@ While the mod aims to be as compatible as reasonably possible, it is designed sp
 <TODO: INSERT CUSTOM ITEMS GUIDE>
 
 ## FAQ:
-- Can't add bots? Ensure you're 1) in a server, 2) playing TTT, and 3) have enough player slots to support however many bots you want to add. If you are experiencing an error, please submit an issue.
-- Bots won't climb ladders? See the [USAGE GUIDE](https://github.com/thebigsleepjoe/TTT-Bots-2/wiki/Usage-Guide) for tips on fine-tuning a navmesh.
+- Can't add bots? Please ensure you're 1) in a server, 2) playing TTT, and 3) have enough player slots to support however many bots you want to add. If you are experiencing an error, please submit an issue.
+- Bots won't climb ladders? See the [BASIC USAGE GUIDE](https://github.com/thebigsleepjoe/TTT-Bots-2/wiki/Basic-Usage-Guide) for tips on fine-tuning a navmesh.
 
 ## Misc. info
 <TODO: List of bot traits>
