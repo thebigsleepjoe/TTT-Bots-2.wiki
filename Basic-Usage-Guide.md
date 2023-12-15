@@ -1,5 +1,3 @@
-# Usage Guide
-
 ## The Basics
 
 ### Creating a P2P server
