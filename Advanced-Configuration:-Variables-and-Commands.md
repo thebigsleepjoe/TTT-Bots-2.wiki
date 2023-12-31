@@ -1,3 +1,5 @@
+***Please note that this section is an extreme WIP and is missing 50% (or more) of all cvars.***
+
 # Console Variables (cvars)
 
 The entries in this section are formatted as follows:
