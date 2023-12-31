@@ -17,13 +17,14 @@ For an overly detailed list of commands and other tweaks you can make, please se
 ## How do I extend the mod?
 While the mod aims to be as compatible as reasonably possible, it is designed specifically for vanilla TTT. That said, you can absolutely code your own behavior trees and extend the functionality as you see fit.
 
-<TODO: INSERT LANGUAGE GUIDE>
+Developer Tutorials:
+* [Basic intro for TTT Bots Extension Creation](https://github.com/thebigsleepjoe/TTT-Bots-2/wiki/Developer-Guide#the-basics-what-does-what)
+* [How to create custom languages](https://github.com/thebigsleepjoe/TTT-Bots-2/wiki/Developer-Guide#language--translations)
+* [How to create custom behaviors](https://github.com/thebigsleepjoe/TTT-Bots-2/wiki/Developer-Guide#behaviors)
+* [How to create custom role support](https://github.com/thebigsleepjoe/TTT-Bots-2/wiki/Developer-Guide#custom-role-support)
+* [How to let the bots buy more items](https://github.com/thebigsleepjoe/TTT-Bots-2/wiki/Developer-Guide#custom-buyables)
 
-<TODO: INSERT BEHAVIOR GUIDE>
 
-<TODO: INSERT BEHAVIOR TREE GUIDE>
-
-<TODO: INSERT CUSTOM ITEMS GUIDE>
 
 ## FAQ:
 - Can't add bots? Please ensure you're 1) in a server, 2) playing TTT, and 3) have enough player slots to support however many bots you want to add. If you are experiencing an error, please submit an issue.
