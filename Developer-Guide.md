@@ -22,19 +22,20 @@ Some built-in components are:
 ## Behaviors
 A behavior is a node of the behavior tree with several key functions. If you are familiar with behavior trees, just know that these are a little special, and they are all designed to be interruptible by default. This can be disabled explicitly, but I wouldn't recommend it.
 ```lua
-local BehaviorBase = {}
+local Bhvr = {}
+
 -- Return true/false if we can start working on this node (or continue if interruptible)
-function BehaviorBase.Validate(bot) end
+ function Bhvr.Validate(bot) end
 -- Return a STATUS enum for our next state
-function BehaviorBase.OnStart(bot) end
+ function Bhvr.OnStart(bot) end
 -- Return a STATUS enum for our next state
-function BehaviorBase.OnRunning(bot) end
--- This is mostly unused in the base code, but you may find it useful. Only called when ending successfully.
-function BehaviorBase.OnSuccess(bot) end
--- This is mostly unused in the base code, but you may find it useful. Only called when ending successfully.
-function BehaviorBase.OnFailure(bot) end
--- This is called every time the behavior exits (e.g., returns failure or success)
-function BehaviorBase.OnEnd(bot) end
+ function Bhvr.OnRunning(bot) end
+-- This is mostly unused in the base code, but you may find it useful. Only called when SUCCESS is last returned.
+ function Bhvr.OnSuccess(bot) end
+-- This is mostly unused in the base code, but you may find it useful. Only called when FAILURE Is last returned.
+ function Bhvr.OnFailure(bot) end
+-- This is called every time the behavior exits (e.g., either on FAILURE or SUCCESS)
+ function Bhvr.OnEnd(bot) end
 ```
 
 You may be wondering, "what is a 'status?' Running? What does that mean?" Here is how it's defined in the code:
