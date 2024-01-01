@@ -67,7 +67,36 @@ innocent = {
 A behavior tree will call the nodes from top-to-bottom until it reaches a `RUNNING` or `SUCCESS` return code.
 
 # Language / Translations
-TODO: write this
+To put it briefly, translations are a pain in the ass. I've tried to make the process as simple as possible for the sake of everyone's sanity. There are two important distinctions between various texts in the mod. "Localized chats" are different in this mod to "localized strings."
+
+### Localized Chats
+A "localized chat" is a string that supports variability on for same event, and has built-in support with the Chatter system. What this means is that the game can randomly select between a range of strings, most commonly used for bots to type in chat. This uses a different system than localized strings, in that it uses substitution like `{{variable}}`. Below is an example of what I mean by this. I use this system as it is far more flexible considering the dynamic nature of this kind of text. You do not have to include every possible variable in each string.
+
+```lua
+RegisterCategory(f("Plan.%s", ATTACKANY), P.CRITICAL) -- When a traitor bot is going to attack a player/bot.
+Line("I'm going to attack {{player}}.", A.Default)
+Line("I've got {{player}}.", A.Default)
+Line("I'll take {{player}}.", A.Default)
+-- and so on
+```
+
+You will notice `RegisterCategory` -- you must register each event type before you may actually utilize it in the code. You must also register each chat line to a particular `Archetype`, a personality category assigned to each bot based on its traits. A bot of the `Casual` archetype will utilize any casual lines, if any exist, before using any default lines.
+
+Truthfully, the best way to learn how to do this for yourself is to look at how I did it in `sh_chats.lua`. Same with Localized Strings.
+
+## Localized Strings
+The other type, "localized strings," are non-variable bits of text that only support lua text substitution (i.e., %s or %d). They are typically used for GUI and for various warnings and print statements. These are far simpler than chats. Below is a simple definition of the `no.kickname` localized string for the French localization:
+
+```lua
+local function loc(id, content)
+    local lang = "fr"
+    TTTBots.Locale.AddLocalizedString(id, content, lang)
+end
+
+loc("no.kickname", "Vous devez fournir un nom de bot à expulser.")
+```
+
+Unlike localized chat messages, you do not need to register categories for localized strings.
 
 # Custom Behaviors
 TODO: write this
