@@ -69,7 +69,7 @@ A behavior tree will call the nodes from top-to-bottom until it reaches a `RUNNI
 # Language / Translations
 To put it briefly, translations are a pain in the ass. I've tried to make the process as simple as possible for the sake of everyone's sanity. There are two important distinctions between various texts in the mod. "Localized chats" are different in this mod to "localized strings."
 
-### Localized Chats
+## Localized Chats
 A "localized chat" is a string that supports variability on for same event, and has built-in support with the Chatter system. What this means is that the game can randomly select between a range of strings, most commonly used for bots to type in chat. This uses a different system than localized strings, in that it uses substitution like `{{variable}}`. Below is an example of what I mean by this. I use this system as it is far more flexible considering the dynamic nature of this kind of text. You do not have to include every possible variable in each string.
 
 ```lua
