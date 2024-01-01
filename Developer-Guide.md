@@ -107,7 +107,93 @@ TODO: write this
 TODO: write this
 
 # Custom Role Support
-TODO: write this
+Creating your own custom role support can range from extremely easy to exceptionally difficult, depending on the nature of the role. Here is an example of the detective role as of 1/1/24. (Note that the code may have changed drastically since then)
+
+```lua
+local detective = TTTBots.RoleData.New("detective")
+detective:SetDefusesC4(true)
+detective:SetCanHaveRadar(true)
+detective:SetTeam(TEAM_INNOCENT)
+detective:SetBTree(TTTBots.Behaviors.DefaultTrees.detective)
+TTTBots.Roles.RegisterRole(detective)
+
+return true
+```
+^ This is the entirety of the Detective role definition. This excludes the buyable registration, which is used to purchase health stations and such. Buyables are a topic covered later in the guide.
+
+The default roles all return true/false at the end of the role definitions to signify that they were registered, this is just to notify server admins of what roles have been loaded successfully. If the def returns false, that signifies that the role did not load successfully, typically because it is not supported or not installed. **You do not have to do this if your role def is independent of TTT Bots.** It is only if you want to do a PR to contribute role compatibility.
+
+Now, I will cover some more advanced concepts related to role support. I'll try to break it down line-by-line when possible. I will use the Jester code as an example, but please note *it may have changed by the time you read this.* (Last updated 1/1/24)
+
+```lua
+-- jester.lua
+if not TTTBots.Lib.IsTTT2() then return false end -- Obviously don't load this module if we are not playing TTT2.
+if not ROLE_JESTER then return false end -- Do not load this module if the user does not have Jester installed.
+```
+
+This next bit is where it gets a little more complicated
+```lua
+local allyTeams = {
+    [TEAM_JESTER] = true,
+    [TEAM_TRAITOR] = true,
+}
+```
+
+`allyTeams` is an important variable to declare here. Not only are we stating that Jesters are on our side, but so are traitor roles. This is important in preventing traitors from attacking us, as alliances go both ways, even if they are defined on one side. You may notice how the TEAM enums are in square brackets.
+
+^ Note that if you are going to mark a team as an ally, you **MUST** either stub some default text in (like `[TEAM_JESTER or 'jesters']`) or check that the team you are adding as an ally exists as seen in the prior section. If you do not do this, your mod/extension *will* throw errors if the client is missing a TEAM enum you are referencing.
+
+```lua
+local Bhvr = TTTBots.Behaviors
+local bTree = {
+    Bhvr.ClearBreakables,
+    Bhvr.AttackTarget,
+    Bhvr.UseHealthStation,
+    Bhvr.FindWeapon,
+    Bhvr.Stalk,
+    Bhvr.InvestigateNoise,
+    Bhvr.Follow,
+    Bhvr.Wander,
+}
+```
+Now we are just defining the structure of the behavior tree. You don't always need to do this, as I provide functionality for traitor, innocent, and detective roles built-in. In the case of the Jester though, we want it to intentionally act traitorous, hence 'Follow' and `Stalk`. Before setting one of these up yourself, I suggest you look at some of the default trees in `sv_tree.lua` to see what behaviors are often used and why.
+
+Now for the "role definition" part of the code:
+```lua
+local jester = TTTBots.RoleData.New("jester", TEAM_JESTER)
+jester:SetDefusesC4(false)
+jester:SetStartsFights(true)
+jester:SetTeam(TEAM_JESTER)
+jester:SetBTree(bTree)
+jester:SetAlliedTeams(allyTeams)
+TTTBots.Roles.RegisterRole(jester)
+```
+
+I will write a document on what these `:Set` operations do later on, but you may always find updated explanations in the `sv_roledata.lua` file.
+
+We start by declaring a new role with `TTTBots.RoleData.New(rolename, team)`. This creates the new role definition, but doesn't add it yet to the registry. That is accomplished in the last line in the above snippet. Since we want the jester to act traitorous, we disable its ability to defuse and enable its ability to start random fights. We then set its team, btree, and allied teams before properly registering it with the system.
+
+```lua
+hook.Add("TTTBotsModifySuspicion", "TTTBots.jester.sus", function(bot, target, reason, mult)
+    local role = target:GetRoleStringRaw()
+    if role == 'jester' then -- Make sure the 
+        if TTTBots.Lib.GetConVarBool("cheat_know_jester") then
+            return mult * 0.3
+        end
+    end
+end)
+```
+This hook is 100% optional but can be useful. Refer to the Hooks section below for more details. For Jesters specifically, we have a cvar that makes them less suspicious to other bots for the sake of making inno bots seem harder to fool.
+
+```lua
+return true
+```
+
+Since this is a default role, we return true to signify the module loaded. Again, this isn't required in your individual add-ons, but is useful for anything under the `tttbots2/roles/` folder in this mod.
+
 
 # Custom Buyables
+TODO: write this
+
+# Hooks
 TODO: write this
