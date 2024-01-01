@@ -80,6 +80,8 @@ Line("I'll take {{player}}.", A.Default)
 -- and so on
 ```
 
+Please note that `Line` and `RegisterCateogry` are locally defined functions that I won't show here for brevity. You should look at the proper implementation of these functions (and what they are actually calling) by looking at the code. It's not crazy complex.
+
 You will notice `RegisterCategory` -- you must register each event type before you may actually utilize it in the code. You must also register each chat line to a particular `Archetype`, a personality category assigned to each bot based on its traits. A bot of the `Casual` archetype will utilize any casual lines, if any exist, before using any default lines.
 
 Truthfully, the best way to learn how to do this for yourself is to look at how I did it in `sh_chats.lua`. Same with Localized Strings.
