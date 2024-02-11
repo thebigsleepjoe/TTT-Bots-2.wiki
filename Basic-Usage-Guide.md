@@ -106,6 +106,6 @@ After:
 9. Make sure that every area has a navmesh inside it. Some rooms will not get navmeshes, and when that happens, you must either run `nav_generate_incremental` (generates a small area without restarting the level) or paint it by hand with the suite of commands I mentioned earlier.
 10. Run `ttt_bot_nav_markdangerousnavs` so that the script will automatically designate any area within a deadly zone (like within lava on Minecraft maps) as an AVOID area. This can prevent bots from just running headfirst into lava or instakill water.
 11. Using `nav_mark_attribute CROUCH` on any areas where the bots need to crouch is not something to overlook. The bots highly depend on this CNavArea attribute to determine when to crouch.
-12. Run `nav_save`, then `nav_analyze`. Test out some bots and try to understand how the map plays. If there are any troublesome areas, use `nav_mark` and then `nav_disconnect` to remove any troublesome connections. _**Always remember to `nav_analyze` then `nav_save`!!!!!**_
+12. Run `nav_save` (to be safe), `nav_analyze` to update vis/spots/etc, then `nav_save` to save again. Test out some bots and try to understand how the map plays. If there are any troublesome areas, use `nav_mark` and then `nav_disconnect` to remove any troublesome connections. _**Always remember to `nav_save`!!!!!**_
 
 Being capable of editing the navmesh can be the difference between a terrible experience and an engaging one. The earlier linked Valve guide should be of use to you.
