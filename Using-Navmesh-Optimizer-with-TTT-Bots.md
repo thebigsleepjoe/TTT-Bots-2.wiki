@@ -20,7 +20,8 @@ You also must be a server admin capable of running `sv_cheats 1` in game without
 4. Now, run `ttt_bot_nav_cullconnections`. This removes strange connections that might confuse the bots (such as jumping up an unreasonably tall height).
 5. (OPTIONAL, YOU CAN SKIP THIS STEP) *This will require a map reset!* Run `nav_analyze` to ensure hiding/cover spots are up-to-date; this also bakes visibility data into the navmesh, but this isn't important for this addon.
 6. Disable sv_cheats by running `sv_cheats 0` in the console.
-7. If the bots aren't working, you can run `ttt_bot_reload` to completely reload the script on the server.
+7. Run `ttt_bot_nav_markdangerousnavs` to automatically mark any dangerous nav areas on the navmesh for the bots.
+8. If the bots aren't working, you can run `ttt_bot_reload` to completely reload the script on the server.
 
 You're all done!
 
