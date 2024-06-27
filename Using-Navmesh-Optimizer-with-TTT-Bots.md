@@ -1,4 +1,5 @@
 # Using Navmesh Optimizer
+Last updated 6-27-24
 
 ## What is Navmesh Optimizer?
 
@@ -16,12 +17,11 @@ You also must be a server admin capable of running `sv_cheats 1` in game without
 
 1. Load the map in Garry's Mod.
 2. Run `sv_cheats 1` in the console.
-3. Next, run `nav_generate_cheap_expanded`. This will generate a reasonable quality navmesh without requiring a map restart.
-4. Now, run `ttt_bot_nav_cullconnections`. This removes strange connections that might confuse the bots (such as jumping up an unreasonably tall height).
-5. (OPTIONAL, YOU CAN SKIP THIS STEP) *This will require a map reset!* Run `nav_analyze` to ensure hiding/cover spots are up-to-date; this also bakes visibility data into the navmesh, but this isn't important for this addon.
-6. Disable sv_cheats by running `sv_cheats 0` in the console.
-7. Run `ttt_bot_nav_markdangerousnavs` to automatically mark any dangerous nav areas on the navmesh for the bots.
-8. If the bots aren't working, you can run `ttt_bot_reload` to completely reload the script on the server.
+3. Next, run `ttt_bot_nav_gen`. This will generate a reasonable quality navmesh without requiring a map restart.
+4. Disable sv_cheats by running `sv_cheats 0` in the console.
+5. (Optional) Run `ttt_bot_nav_cullconnections`. This removes strange connections that might confuse the bots (such as jumping up an unreasonably tall height). This stops bots from trying to jump up an impassible cliff.
+6. (Optional) Run `ttt_bot_nav_markdangerousnavs` to automatically mark any dangerous nav areas on the navmesh for the bots. This stops them from jumping into lava on specific maps.
+7. If the bots aren't working, you can run `ttt_bot_reload` to completely reload the script on the server.
 
 You're all done!
 
